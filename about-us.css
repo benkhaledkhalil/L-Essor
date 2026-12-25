@@ -1,0 +1,633 @@
+/* ==================================================
+   L'ESSOR — PAGE À PROPOS
+   Feuille de style indépendante : about-us.css
+   Design inspiré de la maquette fournie
+================================================== */
+
+/* 1. BASE */
+:root {
+    --bleu: #313b60;
+    --bleu-fonce: #1b2559;
+    --fond: #f5f3f1;
+    --blanc: #f4f3f1;
+    --texte: #252525;
+    --gris: #6b7280;
+    --ombre: 0 8px 25px rgba(25, 35, 65, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--texte);
+    background: var(--fond);
+    font-family: "Open Sans", sans-serif;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 2. HEADER ET NAVIGATION */
+header {
+    position: relative;
+    min-height: 265px;
+    padding-top: 16px;
+}
+
+.head-of-web {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+
+    width: fit-content;
+    max-width: calc(100% - 360px);
+    margin: 0 auto;
+    padding: 11px 42px;
+
+    background: var(--bleu);
+    border-radius: 50px;
+}
+
+.head-of-web a {
+    color: var(--blanc);
+    text-decoration: none;
+    white-space: nowrap;
+    font-size: 16px;
+    transition: opacity 0.2s ease;
+}
+
+.head-of-web a:hover {
+    opacity: 0.72;
+}
+
+.head-of-web .logo {
+    font-family: "Playfair Display", serif;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.top-header {
+    position: absolute;
+    z-index: 4;
+    top: 24px;
+    left: 0;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 13%;
+    pointer-events: none;
+}
+
+.top-header a {
+    color: #171717;
+    font-size: 15px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    pointer-events: auto;
+}
+
+.top-header a:hover {
+    color: var(--bleu);
+}
+
+.dec-img {
+    position: absolute;
+    top: 43px;
+    left: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    padding: 0 4%;
+    pointer-events: none;
+}
+
+.dec-img img {
+    width: 75px;
+    max-height: 110px;
+}
+
+.dec-img .fel-img {
+    margin-top: 0;
+}
+
+/* 3. ILLUSTRATION / PHRASE EN HAUT */
+.img-adage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: min(90%, 900px);
+    margin: -175px auto 45px;
+    pointer-events: none;
+}
+
+.img-adage img {
+    width: min(100%, 600px);
+    max-height: 205px;
+    object-fit: contain;
+}
+
+/* 4. BLOCS À PROPOS, VISION ET MISSION */
+.a-propos,
+.bloc {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    width: min(92%, 1200px);
+    margin: 35px auto 65px;
+}
+
+.a-propos > img {
+    flex: 0 1 38%;
+    width: 38%;
+    max-height: 190px;
+    object-fit: contain;
+}
+
+.a-propos-texte,
+.bloc-texte {
+    flex: 1 1 62%;
+    min-width: 0;
+    text-align: center;
+}
+
+.a-propos-texte h2,
+.bloc-texte h2,
+.valeurs > h2 {
+    margin: 0 0 18px;
+    color: var(--bleu);
+    font-family: "Playfair Display", serif;
+    font-size: clamp(25px, 2.5vw, 31px);
+    line-height: 1.25;
+    text-align: center;
+}
+
+.a-propos-texte p,
+.bloc-texte p {
+    margin: 0;
+    color: #222;
+    font-size: 16px;
+    line-height: 1.55;
+    text-align: center;
+}
+
+/* Vision : texte à gauche, illustration à droite */
+.bloc {
+    margin-top: 55px;
+    margin-bottom: 30px;
+}
+
+.bloc > img {
+    order: 2;
+    flex: 0 1 30%;
+    width: 30%;
+    max-height: 180px;
+    object-fit: contain;
+}
+
+.bloc .bloc-texte {
+    order: 1;
+    flex: 1 1 70%;
+}
+
+/* Mission : illustration à gauche, texte à droite */
+.a-propos:has(.bloc-texte) > img {
+    flex-basis: 30%;
+    width: 30%;
+}
+
+.a-propos:has(.bloc-texte) .bloc-texte {
+    flex-basis: 70%;
+}
+
+/* 5. NOS VALEURS */
+.valeurs {
+    width: min(94%, 1200px);
+    margin: 35px auto 65px;
+}
+
+.valeurs > h2 {
+    margin-bottom: 35px;
+}
+
+.grille {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 42px 55px;
+}
+
+.carre {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    min-height: 165px;
+    padding: 22px 17px;
+
+    color: var(--blanc);
+    background: var(--bleu);
+    border-radius: 40px;
+    text-align: center;
+}
+
+.carre h3 {
+    margin: 0 0 8px;
+    color: #fff;
+    font-family: "Playfair Display", serif;
+    font-size: 16px;
+    line-height: 1.3;
+}
+
+.carre p {
+    margin: 0;
+    color: #f1f2f6;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+/* La quatrième valeur est centrée sous les trois premières */
+.carre:nth-child(4) {
+    grid-column: 2;
+}
+
+/* 6. FOOTER */
+.footer-container {
+    position: relative;
+    width: 100%;
+    min-height: 250px;
+    padding: 25px 5% 12px;
+    color: var(--blanc);
+    background: var(--bleu);
+}
+
+.footer-logo {
+    text-align: center;
+}
+
+.footer-logo a {
+    color: #fff;
+    font-family: "Playfair Display", serif;
+    font-size: 28px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.footer-links {
+    float: right;
+    margin: 12px 5% 0 0;
+}
+
+.footer-links h3,
+.social-media h4 {
+    margin: 0 0 12px;
+    font-size: 15px;
+}
+
+.footer-links a {
+    display: block;
+    width: fit-content;
+    margin: 8px 0;
+    color: var(--blanc);
+    font-size: 13px;
+    text-decoration: none;
+    line-height: 1.5;
+
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.social-media {
+    float: left;
+    margin-left: 80px;
+    color: white;
+    transition: transform 0.3s ease-in-out;
+}
+
+.social-icons {
+    display: flex;
+    gap: 20px;
+
+}
+
+.social-icons a {
+    color: #fff;
+    font-size: 21px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.social-icons a:hover {
+    opacity: 0.75;
+    transform: translateY(-3px);
+}
+
+.divider-footer {
+    clear: both;
+    height: 1px;
+    margin: 35px 0 12px;
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.footer-bottom {
+    color: var(--blanc);
+    font-size: 14px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+
+/* ==================================================
+   8. TABLETTE
+================================================== */
+
+@media (max-width: 900px) {
+
+    .head-of-web {
+        gap: 16px;
+        padding: 10px 22px;
+    }
+
+    .langues-bienv {
+        width: 90%;
+        min-height: auto;
+        margin: 35px auto 45px;
+        padding-right: 0;
+    }
+
+    .video-français {
+        float: none;
+        width: min(90%, 650px);
+        margin: 35px auto;
+    }
+
+    .titre-badge h3 {
+        font-size: 34px;
+    }
+
+    .titre-niveaux-sec {
+        width: 92%;
+    }
+
+    .simulateur-section {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        width: 90%;
+        padding: 30px;
+    }
+
+    .planificateur-horaire {
+        width: 100%;
+    }
+}
+
+
+/* ==================================================
+   9. MOBILE
+================================================== */
+
+@media (max-width: 600px) {
+
+    .head-of-web {
+        flex-wrap: wrap;
+        gap: 12px 17px;
+        width: calc(100% - 24px);
+        max-width: none;
+        padding: 13px 12px;
+        border-radius: 22px;
+    }
+
+    .head-of-web a {
+        font-size: 12px;
+    }
+
+    .head-of-web .logo {
+        order: -1;
+        width: 100%;
+        font-size: 25px;
+        text-align: center;
+    }
+
+    .top-header {
+        padding: 15px 7%;
+    }
+
+    .top-header a {
+        font-size: 13px;
+    }
+
+    .dec-img {
+        margin: 0 4%;
+    }
+
+    .dec-img img {
+        width: 65px;
+        max-height: 75px;
+    }
+
+    .dec-img .fel-img {
+        margin-right: 0;
+    }
+
+    .video-français {
+        width: 90%;
+        margin: 25px auto;
+    }
+
+    .langues-bienv {
+        width: 90%;
+        margin: 25px auto 45px;
+    }
+
+    .info-badge {
+        font-size: 11px;
+    }
+
+    .titre-badge h3 {
+        font-size: 29px;
+    }
+
+    .info-français {
+        font-size: 13px;
+    }
+
+    .info-français br,
+    .titre-badge h3 br {
+        display: none;
+    }
+
+    .c-d {
+        margin: 18px 7px 0 0;
+        padding: 9px 15px;
+        font-size: 12px;
+    }
+
+    .niveau-sec {
+        padding-top: 20px;
+    }
+
+    .img-niv {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .img-niv img {
+        width: 55px;
+    }
+
+    .img-niv h3 {
+        font-size: 22px;
+    }
+
+    .badge-niv {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .titre-niveaux-sec {
+        width: 90%;
+        margin-top: 25px;
+    }
+
+    .grille {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .carre-niv {
+        min-height: 0;
+        padding: 23px;
+    }
+
+    .carre-niv h3 {
+        font-size: 20px;
+    }
+
+    .carre-niv p {
+        font-size: 13px;
+    }
+
+    .niveau-menu,
+    .horaire-chose,
+    .counter,
+    .total-box,
+    .s-btn {
+        width: 90%;
+    }
+
+    .planificateur-horaire .niveau-menu,
+    .planificateur-horaire .horaire-chose,
+    .planificateur-horaire .counter,
+    .planificateur-horaire .total-box,
+    .planificateur-horaire .s-btn {
+        width: 100%;
+    }
+
+    .total-box {
+        padding: 17px;
+    }
+
+    .total-price {
+        font-size: 19px;
+    }
+
+    .total-info p {
+        font-size: 11px;
+    }
+
+    .simulateur-section {
+        width: 90%;
+        gap: 25px;
+        margin-bottom: 50px;
+        padding: 22px;
+    }
+
+    .simulateur-texte h2 {
+        font-size: 27px;
+    }
+
+    .simulateur-description {
+        font-size: 13px;
+    }
+
+    .simulateur-avantages li {
+        font-size: 12px;
+    }
+
+    .planificateur-horaire {
+        padding: 20px;
+    }
+
+    .planificateur-horaire > h2 {
+        font-size: 22px;
+    }
+
+    .footer-container {
+        min-height: 270px;
+        padding: 22px 5% 12px;
+    }
+
+    .footer-links {
+        margin-right: 3%;
+    }
+
+    .social-media {
+        margin-left: 3%;
+    }
+
+    .divider-footer {
+        margin-top: 35px;
+    }
+}
+
+
+/* ==================================================
+   10. PETITS ÉCRANS
+================================================== */
+
+@media (max-width: 380px) {
+
+    .head-of-web {
+        gap: 10px;
+    }
+
+    .head-of-web a {
+        font-size: 11px;
+    }
+
+    .titre-badge h3 {
+        font-size: 25px;
+    }
+
+    .c-d {
+        padding: 8px 12px;
+        font-size: 11px;
+    }
+
+    .total-box {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
